@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titou – Projets</title>
+<meta name="description" content="Portfolio de Thierry (Titou) : applis Mac, jeux, sites web et bricolages.">
+<style>
+  :root {
+    --cream: #faf9f6; --white: #fff; --ink: #111; --text: #1f2937; --dim: #6b7280;
+    --line: rgba(0,0,0,.08); --accent: #c2410c;
+    --serif: "Fraunces", "Iowan Old Style", "New York", Georgia, serif;
+    --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--text); font: 17px/1.6 var(--sans); }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.1; margin: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Barre du haut */
+  header.top { position: sticky; top: 0; z-index: 50; height: 72px; background: var(--cream); border-bottom: 1px solid var(--line); }
+  header.top .in { max-width: 1152px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font: 700 1.35rem var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  header.top nav { display: flex; gap: 30px; font: .95rem var(--mono); }
+  header.top nav a { text-decoration: none; color: var(--ink); }
+  header.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Bandeau */
+  .page { max-width: 1152px; margin: 36px auto 0; padding: 0 0; position: relative; }
+  .banner {
+    position: relative; isolation: isolate; overflow: hidden; color: #fff;
+    border-radius: 24px 24px 0 0; padding: 120px 64px 110px;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    background: #0e1626;
+  }
+  .banner .banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: blur(2px) saturate(1.1); transform: scale(1.05); }
+  .banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,.8)); }
+  .banner h1 { color: #fff; font-size: clamp(2.2rem, 9vw, 3.75rem); font-weight: 700; }
+  .banner p { margin: 16px 0 0; font: clamp(.9rem, 2.6vw, 1.25rem)/1.5 var(--mono); }
+
+  .avatar { position: absolute; top: 22px; right: 48px; width: 320px; height: 320px; z-index: 30; margin-top: 190px; }
+  .photo { position: relative; z-index: 10; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 18px solid #fff; background: #cbd5e1; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; animation: spin 20s linear infinite; }
+  .ring-text { fill: #1f2937; font-size: 12px; font-weight: 600; letter-spacing: .15em; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  /* Feuilles blanches légèrement inclinées */
+  .sheet { position: relative; padding: 64px 64px 56px; isolation: isolate; scroll-margin-top: 90px; }
+  .sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); border-radius: 24px; box-shadow: 0 1px 0 var(--line); transform: skewY(-1.1deg); }
+  .sheet + .sheet { margin-top: 28px; }
+  .sheet.first { margin-top: -66px; padding-top: 96px; }
+  .sheet.first::before { transform: skewY(-1.1deg); }
+  .sheet h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
+  .lead { font-size: 1.2rem; margin: 6px 0 0; }
+
+  .intro { margin: 18px 0 22px; font-size: 1.15rem; max-width: 34em; }
+  .sheet.first p, .timeline, .highlights { max-width: min(46em, calc(100% - 340px)); }
+  .sheet.first .intro { max-width: min(34em, calc(100% - 340px)); }
+  .intro b { font: 700 1.1em var(--serif); color: var(--ink); }
+
+  /* Frise En cours / Terminés */
+  .timeline { list-style: none; margin: 0 0 28px; padding: 0 0 0 20px; border-left: 2px solid #e5e7eb; position: relative; }
+  .timeline li { position: relative; padding: 0 0 14px 4px; }
+  .timeline li::before { content: ""; position: absolute; left: -27px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: #d1d5db; }
+  .timeline li.now::before { background: #22c55e; }
+  .timeline small { display: block; font: 700 .72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #9ca3af; }
+  .timeline li.now small { color: #15803d; }
+  .timeline span { font-size: 1.05rem; color: var(--text); }
+
+  .highlights { list-style: none; margin: 14px 0 28px; padding: 0; }
+  .highlights li { display: grid; grid-template-columns: 2.3em 1fr; align-items: baseline; padding: 6px 0; font-size: 1.1rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #f3f4f6; border-radius: 8px; padding: 6px 14px; font: 1.05rem var(--serif); text-decoration: none; color: var(--ink); }
+  .chip:hover { background: #e5e7eb; }
+  .chip svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* Projets */
+  .filters { display: flex; gap: 8px; margin: 20px 0 0; flex-wrap: wrap; }
+  .filters button { font: .85rem var(--mono); background: transparent; border: 1px solid #d1d5db; color: var(--text); padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 28px; }
+  .tile { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: block; height: 288px; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 15px rgba(0,0,0,.1); border: 1px solid rgba(0,0,0,.2); grid-column: span 2; color: #111; }
+  .tile.wide { grid-column: span 3; }
+  .tile[hidden] { display: none; }
+  .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .tile .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s; }
+  .tile .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 80px; color: rgba(255,255,255,.9); transition: transform .35s; }
+  .tile:hover .bg, .tile:hover .ph { transform: scale(1.05); }
+  .year { position: absolute; top: 8px; left: 8px; background: #fff; border-radius: 6px; padding: 0 6px; font: 1rem var(--serif); transition: opacity .2s; }
+  .state { position: absolute; top: 8px; right: 8px; background: #fff; border-radius: 6px; padding: 0 8px; font: .78rem/1.7 var(--mono); display: flex; gap: 6px; align-items: center; transition: opacity .2s; }
+  .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .state.cours::before { background: #f59e0b; }
+  .label { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); background: #fff; border-radius: 6px; padding: 6px 8px; transition: opacity .2s; }
+  .label strong { display: block; font: 700 1.55rem/1.1 var(--serif); color: var(--ink); }
+  .label span { display: block; font: .95rem/1.3 var(--sans); }
+  .tile:hover .year, .tile:hover .state, .tile:hover .label { opacity: .3; }
+
+  footer.end { max-width: 1152px; margin: 0 auto; padding: 36px 24px 56px; text-align: center; color: var(--dim); font: .85rem var(--mono); }
+
+  /* Fiche projet */
+  dialog { border: 0; padding: 0; border-radius: 20px; width: min(860px, 94vw); max-height: 92vh; background: #fff; color: var(--text); overflow: auto; }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog .close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 5; background: #fff; border: 1px solid #d1d5db; border-radius: 999px; padding: 4px 14px; font: .85rem var(--mono); cursor: pointer; }
+  dialog .meta { font: .85rem var(--mono); color: var(--dim); padding: 36px 40px 0; }
+  dialog h2 { font-size: 2.2rem; padding: 6px 40px 0; }
+  dialog .txt { padding: 14px 40px 8px; font-size: 1.1rem; }
+  dialog .shots { display: grid; gap: 14px; padding: 8px 40px 8px; }
+  dialog .shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  dialog .ph-big { height: 200px; border-radius: 12px; display: grid; place-items: center; font-size: 72px; color: rgba(255,255,255,.9); margin: 8px 40px; }
+  dialog .story { padding: 6px 40px 0; }
+  dialog .row { display: flex; align-items: center; gap: 26px; padding: 18px 0; }
+  dialog .row:nth-child(even) { flex-direction: row-reverse; }
+  dialog .row figure { flex: 0 0 40%; margin: 0; }
+  dialog .row figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  dialog .say { flex: 1; min-width: 0; }
+  dialog .say h3 { padding: 0; margin: 0 0 6px; font: 700 1.2rem var(--serif); text-transform: none; letter-spacing: 0; color: var(--ink); }
+  dialog .say p { margin: 0; font-size: 1.02rem; line-height: 1.55; }
+  dialog .txt2 { padding: 14px 40px 0; }
+  dialog h3 { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); padding: 18px 40px 0; font-weight: 400; }
+  dialog .feat { padding: 8px 40px 0 62px; font-size: 1.02rem; line-height: 1.5; }
+  dialog .feat li { margin: 4px 0; }
+  dialog .txt2 { padding: 8px 40px 0; font-size: 1.02rem; line-height: 1.5; }
+  dialog .note { margin: 8px 40px 0; padding: 10px 14px; background: #fff8e6; border-radius: 10px; font-size: .92rem; }
+  dialog figure { margin: 0; }
+  dialog figcaption { font: .8rem var(--mono); color: var(--dim); padding: 6px 2px 0; }
+  dialog .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 40px 8px; }
+  dialog .tags span { font: .8rem var(--mono); background: #f3f4f6; padding: 3px 10px; border-radius: 6px; }
+  dialog .go { display: inline-block; margin: 8px 40px 36px; font: .95rem var(--mono); color: var(--accent); }
+  
+  @media (max-width: 900px) {
+    .sheet.first p, .sheet.first .intro, .timeline, .highlights { max-width: none; }
+    .avatar { position: relative; top: auto; right: auto; margin: -120px 16px 0 auto; width: 200px; height: 200px; }
+    .photo { border-width: 11px; }
+    .banner { padding: 72px 28px 130px; }
+    .sheet { padding: 44px 24px 40px; }
+    .sheet.first { margin-top: -90px; padding-top: 130px; }
+    .page { margin-inline: 12px; }
+    .grid { grid-template-columns: 1fr; }
+    .tile, .tile.wide { grid-column: auto; height: 220px; }
+    header.top .in { padding: 0 16px; }
+    dialog .meta { padding: 28px 20px 0; }
+    dialog h2 { padding: 4px 20px 0; font-size: 1.8rem; }
+    dialog .txt { padding: 10px 20px 4px; font-size: 1rem; }
+    dialog .shots { padding: 8px 20px; }
+    dialog .ph-big { margin: 8px 20px; height: 150px; }
+    dialog .tags { padding: 8px 20px; }
+    dialog .story { padding: 4px 20px 0; }
+    dialog .row, dialog .row:nth-child(even) { flex-direction: column; align-items: stretch; gap: 12px; }
+    dialog .row figure { flex: none; }
+    dialog .feat { padding: 8px 20px 0 40px; }
+    dialog .txt2 { padding: 8px 20px 0; }
+    dialog .note { margin: 8px 20px 0; }
+    dialog .go { margin: 8px 20px 28px; }
+    header.top nav { gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; } html { scroll-behavior: auto; } .tile .bg, .tile .ph { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top">titou</a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">projets</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page" id="top">
+  <section class="banner">
+    <img class="banner-bg" src="vitrine.png" alt="">
+    <h1>Thierry « Titou »</h1>
+    <p>je construis des applis, des jeux et des sites</p>
+  </section>
+
+  <div class="avatar">
+    <div class="photo"><img src="moi.jpg" alt="Portrait de Thierry"></div>
+    <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+      <defs>
+        <path id="circle-path" d="M 160,160 m -147,0 a 147,147 0 1,1 294,0 a 147,147 0 1,1 -294,0"/>
+        <mask id="ring-mask">
+          <rect width="320" height="320" fill="black"/>
+          <circle cx="160" cy="160" r="160" fill="white"/>
+          <circle cx="160" cy="160" r="142" fill="black"/>
+        </mask>
+      </defs>
+      <g mask="url(#ring-mask)">
+        <text class="ring-text"><textPath href="#circle-path" startOffset="0%" textLength="923" lengthAdjust="spacing">TITOU - THIERRY - TITOU - THIERRY - TITOU - THIERRY - TITOU - THIERRY - TITOU - THIERRY - </textPath></text>
+      </g>
+    </svg>
+  </div>
+
+  <main>
+    <section class="sheet first" id="about">
+      <h1>Salut !</h1>
+      <p class="intro">Moi, c'est <b>Titou</b>. Tout ce que tu vois ici, je l'ai construit en dialoguant avec <b>Claude Code</b>, l'assistant de programmation d'Anthropic. Je pose le besoin, l'IA propose du code, je le teste, je le critique, et on itère jusqu'à ce que ça tienne debout. Ce binôme m'a fait franchir un cap : des outils qui m'étaient hors de portée seul, comme un tableau de bord solaire en 3D ou un serveur de jeux, sont devenus réalisables. Avoir cette chance, à notre époque, c'est tout simplement extra.</p>
+
+      <ul class="timeline">
+        <li class="now"><small>En ce moment</small><span>Case Départ · Solaire · Mission Terre · Lilly Highway</span></li>
+        <li><small>Déjà terminés</small><span>Widget Korben · La Lune Pleine · MiniMoniteur · Télécommande TV</span></li>
+      </ul>
+
+      <p>Ce dont je suis le plus fier (en toute modestie) :</p>
+      <ul class="highlights">
+        <li><span aria-hidden="true">🎲</span><span>Des jeux de société en français (échecs, dames, go) qui tournent sur le Wi-Fi de la maison, sans Internet. Parfait pour perdre en famille.</span></li>
+        <li><span aria-hidden="true">📰</span><span>Un widget Mac publié en open source, avec tests et politique de sécurité.</span></li>
+        <li><span aria-hidden="true">☀️</span><span>Une appli Mac pour surveiller mes panneaux solaires, avec une maquette 3D du toit. Oui, je regarde le soleil sur un écran.</span></li>
+        <li><span aria-hidden="true">🍷</span><span>Le site d'un domaine de vin nature, de la maquette au référencement.</span></li>
+      </ul>
+
+      <div class="chips" id="contact">
+        <a class="chip" href="https://github.com/titou06fr" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          titou06fr
+        </a>
+      </div>
+    </section>
+
+    <section class="sheet" id="projets">
+      <h1>Projets</h1>
+      <p class="lead">Une sélection de ce que je construis. Clique sur une carte : je te raconte les coulisses.</p>
+      <div class="filters" role="group" aria-label="Filtrer par statut">
+        <button type="button" data-f="all" aria-pressed="true">tous</button>
+        <button type="button" data-f="cours" aria-pressed="false">en cours</button>
+        <button type="button" data-f="fini" aria-pressed="false">terminés</button>
+      </div>
+      <div class="grid" id="grid">
+      <button type="button" class="tile wide" data-status="cours" data-d="d0" aria-label="Case Départ : Échecs, dames et go en famille">
+        <img class="bg" src="case-depart.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state cours">en cours</span>
+        <span class="label"><strong>Case Départ</strong><span>Échecs, dames et go en famille</span></span>
+      </button>
+      <button type="button" class="tile" data-status="fini" data-d="d1" aria-label="Widget Korben : Les derniers articles sur le bureau">
+        <img class="bg" src="vitrine.png" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>Widget Korben</strong><span>Les derniers articles sur le bureau</span></span>
+      </button>
+      <button type="button" class="tile" data-status="cours" data-d="d2" aria-label="Solaire : Mes panneaux solaires, en direct">
+        <img class="bg" src="solaire.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state cours">en cours</span>
+        <span class="label"><strong>Solaire</strong><span>Mes panneaux solaires, en direct</span></span>
+      </button>
+      <button type="button" class="tile wide" data-status="fini" data-d="d3" aria-label="La Lune Pleine : Site d&#x27;un domaine de vin nature">
+        <img class="bg" src="lune-pleine.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>La Lune Pleine</strong><span>Site d&#x27;un domaine de vin nature</span></span>
+      </button>
+      <button type="button" class="tile wide" data-status="cours" data-d="d4" aria-label="Mission Terre : Trente ans après, en jeu">
+        <img class="bg" src="mission-terre.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state cours">en cours</span>
+        <span class="label"><strong>Mission Terre</strong><span>Trente ans après, en jeu</span></span>
+      </button>
+      <button type="button" class="tile" data-status="cours" data-d="d5" aria-label="Lilly Highway : Course 3D dans le navigateur">
+        <img class="bg" src="lilly-highway.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state cours">en cours</span>
+        <span class="label"><strong>Lilly Highway</strong><span>Course 3D dans le navigateur</span></span>
+      </button>
+      <button type="button" class="tile" data-status="fini" data-d="d6" aria-label="MiniMoniteur : RAM et disque dans la barre des menus">
+        <img class="bg" src="minimoniteur.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>MiniMoniteur</strong><span>RAM et disque dans la barre des menus</span></span>
+      </button>
+      <button type="button" class="tile wide" data-status="fini" data-d="d7" aria-label="Télécommande TV : Une télécommande web pour la télé">
+        <img class="bg" src="telecommande.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>Télécommande TV</strong><span>Une télécommande web pour la télé</span></span>
+      </button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="end">© 2026 Thierry · fait main en HTML, CSS et JS</footer>
+
+<dialog id="fiche" aria-label="Détail du projet">
+  <button class="close" type="button" id="f-close">fermer ✕</button>
+  <div id="f-body"></div>
+</dialog>
+
+<div id="details" hidden>
+    <div id="d0" hidden>
+      <div class="meta">2026 · en cours</div>
+      <h2>Case Départ</h2>
+      <p class="txt">Au départ, une question simple : comment faire jouer toute la famille aux échecs sans créer dix comptes sur dix sites ? Réponse : un petit serveur à la maison, un navigateur, et zéro Internet. Résultat : un salon de jeux de société en français, avec une mascotte qui a un avis sur chacun de tes coups (et elle ne se gêne pas).</p>
+      <div class="story">
+        <div class="row"><figure><img src="cd-echecs.jpg" alt="Les échecs, évidemment" loading="lazy"></figure><div class="say"><h3>Les échecs, évidemment</h3><p>C&#x27;est le plat principal. L&#x27;ordinateur joue avec Stockfish, un des meilleurs moteurs au monde, donc inutile de lui demander de te laisser gagner. Tu peux aussi défier quelqu&#x27;un de la maison. Ici, l&#x27;ouverture anglaise vient de tomber, et le programme la reconnaît et la nomme.</p></div></div>
+        <div class="row"><figure><img src="cd-probleme.jpg" alt="Le défi du jour" loading="lazy"></figure><div class="say"><h3>Le défi du jour</h3><p>Chaque jour, un nouveau problème : « les blancs jouent et gagnent en deux coups », ce genre de choses. C&#x27;est le petit rituel du matin, avec un café et zéro pression. Enfin, presque.</p></div></div>
+        <div class="row"><figure><img src="cd-celebres.jpg" alt="Les parties célèbres" loading="lazy"></figure><div class="say"><h3>Les parties célèbres</h3><p>Pour apprendre à jouer comme les grands, il suffit de rejouer leurs parties, coup par coup. Un grand maître a sacrifié sa dame ? On avance d&#x27;un clic pour comprendre pourquoi. Moins douloureux que de le découvrir en pleine partie.</p></div></div>
+        <div class="row"><figure><img src="cd-dames.jpg" alt="Les dames, version 10×10" loading="lazy"></figure><div class="say"><h3>Les dames, version 10×10</h3><p>Les dames internationales, sur le grand plateau à 100 cases : les prises en chaîne, les pions qui deviennent dames… C&#x27;est moins connu que les échecs mais tout aussi vicieux. L&#x27;ordinateur a plusieurs niveaux, celui-ci est « moyen ».</p></div></div>
+        <div class="row"><figure><img src="cd-go.jpg" alt="Et même du go" loading="lazy"></figure><div class="say"><h3>Et même du go</h3><p>Parce qu&#x27;on ne s&#x27;arrête pas en si bon chemin : un goban de 9×9, parfait pour débuter. Les règles tiennent en deux lignes, la maîtrise en une vie.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Un serveur Node.js garde les comptes, les parties, le classement et les trophées. Le navigateur dessine le plateau et envoie les coups, et Stockfish calcule les réponses de l&#x27;ordinateur.</p>
+      <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Stockfish</span><span>Réseau local</span></div>
+    </div>
+    <div id="d1" hidden>
+      <div class="meta">2026 · terminé</div>
+      <h2>Widget Korben</h2>
+      <p class="txt">J&#x27;aime lire korben.info, mais ouvrir un navigateur à chaque fois, c&#x27;est trop d&#x27;efforts pour un geek paresseux. J&#x27;ai donc fabriqué un widget Mac natif qui affiche les derniers articles directement sur le bureau. Projet personnel et non officiel, publié en open source, avec des tests et une politique de sécurité (oui, pour un widget, mais on ne rigole pas avec ça).</p>
+      <div class="story">
+        <div class="row"><figure><img src="vitrine.png" alt="Quatre tailles pour quatre humeurs" loading="lazy"></figure><div class="say"><h3>Quatre tailles pour quatre humeurs</h3><p>Du petit carré qui fait défiler un article à la grande bande avec dix titres d&#x27;un coup. À toi de choisir selon que tu veux un coup d&#x27;œil ou une revue de presse. L&#x27;orange et le bleu nuit viennent directement du site.</p></div></div>
+        <div class="row"><figure><img src="app.png" alt="Une vraie petite appli derrière" loading="lazy"></figure><div class="say"><h3>Une vraie petite appli derrière</h3><p>Le widget n&#x27;est que la vitrine : l&#x27;appli « Veille Korben » permet de chercher dans les titres et les résumés, de filtrer par rubrique ou par auteur, et de mettre des articles de côté dans « À lire plus tard ».</p></div></div>
+        <div class="row"><figure><img src="barre-des-menus.png" alt="Et dans la barre des menus" loading="lazy"></figure><div class="say"><h3>Et dans la barre des menus</h3><p>Un clic sur la petite icône et les derniers articles s&#x27;affichent, sans ouvrir quoi que ce soit. On peut aussi demander à l&#x27;appli de démarrer avec le Mac : la veille tech, c&#x27;est comme le café, ça se prend dès le matin.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> L&#x27;appli lit le flux RSS du site, met les articles en cache et les partage avec le widget. Tout est écrit en Swift, avec WidgetKit pour le côté bureau.</p>
+      <div class="tags"><span>Swift</span><span>WidgetKit</span><span>RSS</span><span>Open source</span></div>
+      <a class="go" href="https://github.com/titou06fr/widget-korben" rel="noopener">voir le code sur GitHub →</a>
+    </div>
+    <div id="d2" hidden>
+      <div class="meta">2026 · en cours</div>
+      <h2>Solaire</h2>
+      <p class="txt">Quand on a des panneaux solaires, on finit forcément par regarder la production toutes les cinq minutes en se disant « tiens, un nuage ». Alors autant se faire un vrai tableau de bord. Solaire suit les deux lots de panneaux de la maison (6 à l&#x27;ouest, 24 à l&#x27;est), et il montre tout ça sur une maquette 3D de la maison. Il ne tourne que quand il est ouvert : pas de serveur caché dans un coin.</p>
+      <p class="note">Petite précision : les captures de l&#x27;appli montrent des chiffres inventés pour une belle journée d&#x27;été, pas les vraies données de la maison. Les vues 3D, elles, sont celles de la vraie maquette.</p>
+      <div class="story">
+        <div class="row"><figure><img src="sol-direct.jpg" alt="Le direct : la salle de contrôle" loading="lazy"></figure><div class="say"><h3>Le direct : la salle de contrôle</h3><p>Ici, tout se passe en temps réel : ce que produit chaque lot, ce que consomme la maison, combien d&#x27;euros ça rapporte aujourd&#x27;hui. Et au milieu, la maison en 3D avec ses panneaux qui s&#x27;allument. Oui, c&#x27;est inutile à ce point-là, et c&#x27;est exactement pour ça que je l&#x27;aime.</p></div></div>
+        <div class="row"><figure><img src="sol-historique.jpg" alt="L&#x27;historique : la journée en courbes" loading="lazy"></figure><div class="say"><h3>L&#x27;historique : la journée en courbes</h3><p>Le lot est (en bleu) monte tôt le matin, le lot ouest (en orange) se réveille l&#x27;après-midi. Les pointillés violets, c&#x27;est ce que la météo promettait : un excellent moyen de savoir si le ciel a tenu ses engagements.</p></div></div>
+        <div class="row"><figure><img src="sol-previsions.jpg" alt="Les prévisions : quel jour lancer la machine ?" loading="lazy"></figure><div class="say"><h3>Les prévisions : quel jour lancer la machine ?</h3><p>Cinq jours de météo traduits en kilowattheures. L&#x27;appli sait même dire quand lancer le lave-linge ou le chauffe-eau pour consommer ce qu&#x27;on produit plutôt que d&#x27;acheter du courant. Les jours de pluie, on lit un livre.</p></div></div>
+        <div class="row"><figure><img src="sol-maison3d.jpg" alt="La maison 3D : le soleil fait ce qu&#x27;on lui dit" loading="lazy"></figure><div class="say"><h3>La maison 3D : le soleil fait ce qu&#x27;on lui dit</h3><p>On fait glisser l&#x27;heure et le soleil se déplace, les ombres suivent, et les panneaux changent de couleur selon leur production. On peut aussi regarder la maison sous tous les angles, depuis le ciel ou la rue.</p></div></div>
+        <div class="row"><figure><img src="sol-origine.jpg" alt="Retour dans le passé" loading="lazy"></figure><div class="say"><h3>Retour dans le passé</h3><p>La même maquette, mais avec le plan d&#x27;origine de la maison, sans les panneaux. Un bouton suffit pour passer de l&#x27;un à l&#x27;autre. C&#x27;est de l&#x27;architecture, version voyage dans le temps.</p></div></div>
+        <div class="row"><figure><img src="sol-ciel.jpg" alt="Vue du ciel, 10 h" loading="lazy"></figure><div class="say"><h3>Vue du ciel, 10 h</h3><p>Vue d&#x27;en haut, on voit quel pan de toit est à l&#x27;ombre de quel arbre, et deviner pourquoi un panneau travaille moins bien que les autres. Pratique pour savoir qui accuser.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Un petit serveur local interroge les passerelles Enphase, enregistre les mesures dans une base et les sert à l&#x27;interface web, affichée dans une fenêtre Mac. Les prévisions viennent d&#x27;Open-Meteo, recalibrées avec la production réelle.</p>
+      <div class="tags"><span>macOS</span><span>JavaScript</span><span>Open-Meteo</span><span>3D</span></div>
+    </div>
+    <div id="d3" hidden>
+      <div class="meta">2026 · terminé</div>
+      <h2>La Lune Pleine</h2>
+      <p class="txt">Un vigneron qui fait du vin nature dans la Drôme, un site à construire : ça sentait bon dès le départ. Le but : présenter le domaine, montrer les cuvées et donner envie de venir goûter, sans en faire des tonnes. L&#x27;ambiance est sobre et chaleureuse, avec des animations discrètes (comme le vin : on évite l&#x27;excès).</p>
+      <div class="story">
+        <div class="row"><figure><img src="lune-pleine.jpg" alt="L&#x27;entrée en matière" loading="lazy"></figure><div class="say"><h3>L&#x27;entrée en matière</h3><p>La page d&#x27;accueil pose le décor : le nom, l&#x27;esprit, et une invitation à entrer. Avant ça, un petit contrôle d&#x27;âge, parce qu&#x27;on parle de vin et que la loi n&#x27;est pas du genre à plaisanter.</p></div></div>
+        <div class="row"><figure><img src="lp-domaine.jpg" alt="Le domaine" loading="lazy"></figure><div class="say"><h3>Le domaine</h3><p>Qui fait ce vin, où, et comment. C&#x27;est la page qui donne un visage à la bouteille. Elle est faite pour être lue tranquillement, un verre à la main si possible.</p></div></div>
+        <div class="row"><figure><img src="lp-vins.jpg" alt="Les cuvées" loading="lazy"></figure><div class="say"><h3>Les cuvées</h3><p>Chaque vin a sa carte, avec son nom, parfois très rock&#x27;n&#x27;roll, et sa personnalité. J&#x27;ai aussi soigné le référencement de chaque page pour que Google comprenne qu&#x27;on parle de vin nature drômois et non d&#x27;une marque de lessive.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Un site React en TypeScript, construit avec Vite et mis en forme avec Tailwind. Il s&#x27;adapte aussi bien au téléphone qu&#x27;à l&#x27;ordinateur.</p>
+      <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span></div>
+      <a class="go" href="https://www.lalunepleine.fr" rel="noopener">voir le site →</a>
+    </div>
+    <div id="d4" hidden>
+      <div class="meta">2026 · en cours</div>
+      <h2>Mission Terre</h2>
+      <p class="txt">Souviens-toi des livres dont vous êtes le héros : tu lisais un passage, tu choisissais une porte, et tu mourais quand même. Mission Terre, c&#x27;est ça, mais dans un navigateur, et en version « héroïne ». Tu es née sur la base lunaire Alpha, et la Terre ne répond plus depuis trente ans. Bon courage.</p>
+      <div class="story">
+        <div class="row"><figure><img src="mission-terre.jpg" alt="Bienvenue sur Alpha" loading="lazy"></figure><div class="say"><h3>Bienvenue sur Alpha</h3><p>Un ciel étoilé, la Terre au loin et un dôme sur la Lune : l&#x27;ambiance est posée. Ce décor est dessiné en SVG, donc il reste net sur n&#x27;importe quel écran. Les parties sont sauvegardées pour qu&#x27;une mauvaise décision ne t&#x27;oblige pas à tout recommencer.</p></div></div>
+        <div class="row"><figure><img src="mt-equipement.jpg" alt="Prépare ton sac" loading="lazy"></figure><div class="say"><h3>Prépare ton sac</h3><p>Avant de partir pour un monde qui ne répond plus, mieux vaut choisir son équipement. C&#x27;est là que les premiers choix, et les premiers regrets, commencent.</p></div></div>
+        <div class="row"><figure><img src="mt-des.jpg" alt="Les dés décident (un peu)" loading="lazy"></figure><div class="say"><h3>Les dés décident (un peu)</h3><p>Habileté, Endurance, Chance : chaque caractéristique se tire avec des dés, trois fois, et on garde le meilleur résultat. Ça laisse un petit espoir. La Chance, elle, n&#x27;a pas encore été lancée sur cette capture : c&#x27;est pas de bol, c&#x27;est le cas de le dire.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Un jeu en HTML, CSS et JavaScript pur, sans framework. L&#x27;histoire est découpée en passages reliés par des choix, et la partie est sauvegardée dans le navigateur.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </div>
+    <div id="d5" hidden>
+      <div class="meta">2026 · en cours</div>
+      <h2>Lilly Highway</h2>
+      <p class="txt">Un jeu de course sur autoroute, en 3D, dans le navigateur. Le principe est simple : aller le plus vite possible sans finir dans un camion. Chaque kilomètre rapporte 100 points, les pièces ramassées servent à t&#x27;acheter de plus belles voitures, et le mode turbo grimpe jusqu&#x27;à 600 km/h (à ne pas reproduire sur la vraie route).</p>
+      <div class="story">
+        <div class="row"><figure><img src="lilly-highway.jpg" alt="L&#x27;écran d&#x27;accueil" loading="lazy"></figure><div class="say"><h3>L&#x27;écran d&#x27;accueil</h3><p>Avant de partir, un coup d&#x27;œil au garage, au classement ou aux réglages. Le moment calme avant la tempête de camions.</p></div></div>
+        <div class="row"><figure><img src="lh-jeu.jpg" alt="En course, sous la neige" loading="lazy"></figure><div class="say"><h3>En course, sous la neige</h3><p>Voilà à quoi ça ressemble en jeu : 211 km/h, un panneau « A8 ▶ SKI », des sapins enneigés, et une voiture rouge qui se prend pour une fusée. En haut, le score, les pièces et le niveau. Il y a même une radio, parce qu&#x27;une course sans musique, c&#x27;est triste.</p></div></div>
+        <div class="row"><figure><img src="lh-garage.jpg" alt="Le garage" loading="lazy"></figure><div class="say"><h3>Le garage</h3><p>Douze voitures à débloquer, de l&#x27;Éclair (celle de départ, gratuite) à la Légende (15 000 pièces, bonne chance). Chacune a ses stats : vitesse, accélération, maniabilité. Et dix couleurs, parce que la rouge, c&#x27;est bien, mais le rose, c&#x27;est mieux.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Le jeu est dessiné en 3D avec three.js, regroupé par esbuild en un seul fichier, et tourne tel quel dans le navigateur.</p>
+      <div class="tags"><span>three.js</span><span>JavaScript</span><span>esbuild</span></div>
+    </div>
+    <div id="d6" hidden>
+      <div class="meta">2026 · terminé</div>
+      <h2>MiniMoniteur</h2>
+      <p class="txt">Mon Mac a parfois l&#x27;air de tirer la langue, et je voulais savoir pourquoi sans ouvrir un moniteur d&#x27;activité gros comme un tableau de bord d&#x27;avion. MiniMoniteur vit dans la barre des menus : un clic et tout s&#x27;affiche. Rien d&#x27;autre à installer, rien qui tourne derrière sans raison.</p>
+      <p class="note">Capture réalisée avec des données de démonstration.</p>
+      <div class="story">
+        <div class="row"><figure><img src="minimoniteur.jpg" alt="Le panneau d&#x27;un clic" loading="lazy"></figure><div class="say"><h3>Le panneau d&#x27;un clic</h3><p>En haut, trois cercles : la mémoire, le processeur et le disque, avec une pastille qui dit si tout va bien (« Mémoire OK », « Au frais »). Juste en dessous, les applis les plus gourmandes : ici, le navigateur est en tête, comme toujours. Et le coin ménage permet de vider la corbeille ou les caches en un clic. Si la mémoire devient critique, l&#x27;appli prévient.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Une appli SwiftUI qui lit l&#x27;état de la machine et l&#x27;affiche dans la barre des menus.</p>
+      <div class="tags"><span>Swift</span><span>SwiftUI</span><span>macOS</span></div>
+    </div>
+    <div id="d7" hidden>
+      <div class="meta">2026 · terminé</div>
+      <h2>Télécommande TV</h2>
+      <p class="txt">La télécommande de la télé a une capacité remarquable : elle disparaît dans le canapé. Alors j&#x27;en ai fait une web, qui marche depuis le Mac ou le téléphone. Elle affiche même l&#x27;écran de la télé en direct, et on peut cliquer dessus.</p>
+      <div class="story">
+        <div class="row"><figure><img src="telecommande.jpg" alt="Les boutons, et l&#x27;écran en plus" loading="lazy"></figure><div class="say"><h3>Les boutons, et l&#x27;écran en plus</h3><p>À droite, la télécommande classique : flèches, OK, retour, accueil, volume, lecture. À gauche, l&#x27;écran de la télé en direct (noir ici, car aucune télé n&#x27;était branchée pendant la capture). Les vidéos protégées comme Netflix restent noires, c&#x27;est la télé qui l&#x27;impose. On peut aussi piloter tout ça au clavier du Mac, ou depuis le téléphone en scannant un QR code.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> Un script Python parle à la télé via ADB, récupère l&#x27;écran et envoie les touches. La page web n&#x27;est qu&#x27;une télécommande par-dessus.</p>
+      <div class="tags"><span>Python</span><span>ADB</span><span>HTML</span><span>QR code</span></div>
+    </div>
+</div>
+
+<script>
+  const fiche = document.getElementById("fiche");
+  const body = document.getElementById("f-body");
+  const grid = document.getElementById("grid");
+
+  grid.addEventListener("click", e => {
+    const t = e.target.closest(".tile");
+    if (!t) return;
+    const src = document.getElementById(t.dataset.d);
+    body.replaceChildren(...[...src.children].map(c => c.cloneNode(true)));
+    fiche.showModal();
+    fiche.scrollTop = 0;
+  });
+  document.getElementById("f-close").onclick = () => fiche.close();
+  fiche.addEventListener("click", e => { if (e.target === fiche) fiche.close(); });
+
+  document.querySelectorAll(".filters button").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      grid.querySelectorAll(".tile").forEach(t => { t.hidden = btn.dataset.f !== "all" && t.dataset.status !== btn.dataset.f; });
+    };
+  });
+</script>
+</body>
+</html>
