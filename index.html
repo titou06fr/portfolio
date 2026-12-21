@@ -80,6 +80,13 @@
   .highlights { list-style: none; margin: 14px 0 28px; padding: 0; }
   .highlights li { display: grid; grid-template-columns: 2.3em 1fr; align-items: baseline; padding: 6px 0; font-size: 1.1rem; }
 
+  .cform { display: grid; gap: 14px; max-width: 34em; margin-top: 20px; }
+  .cform label { display: grid; gap: 6px; font-size: .95rem; color: var(--dim); }
+  .cform input, .cform textarea { font: 1rem var(--sans); color: var(--text); padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; width: 100%; }
+  .cform input:focus, .cform textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .cform button { justify-self: start; font: 700 1rem var(--sans); color: #fff; background: var(--ink); border: 0; border-radius: 999px; padding: 10px 26px; cursor: pointer; }
+  .cform button:disabled { opacity: .5; cursor: wait; }
+  #cstatus { margin: 0; min-height: 1.4em; font-size: .95rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 12px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; background: #f3f4f6; border-radius: 8px; padding: 6px 14px; font: 1.05rem var(--serif); text-decoration: none; color: var(--ink); }
   .chip:hover { background: #e5e7eb; }
@@ -290,11 +297,15 @@
     <section class="sheet" id="contact">
       <h1>Contact</h1>
       <p class="lead">Une question, une idée, ou juste envie de dire bonjour ? Le plus simple, c&#x27;est GitHub.</p>
-      <div class="chips" style="margin-top:20px">
-        <a class="chip" href="https://github.com/titou06fr/portfolio/issues/new" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>écrire un message</a>
-        <a class="chip" href="https://github.com/titou06fr" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>mon profil GitHub</a>
-      </div>
-      <p class="note" style="font-size:.9rem;color:var(--dim);margin-top:14px">« Écrire un message » ouvre un ticket public sur GitHub, visible par tout le monde.</p>
+      <form id="cform" class="cform" novalidate>
+        <label>Ton nom<input name="nom" required maxlength="80" autocomplete="name"></label>
+        <label>Ton e-mail (pour que je puisse te répondre)<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Ton message<textarea name="message" required minlength="5" maxlength="2000" rows="5"></textarea></label>
+        <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button type="submit">Envoyer</button>
+        <p id="cstatus" role="status" aria-live="polite"></p>
+      </form>
+      <p class="note" style="font-size:.9rem;color:var(--dim);margin-top:14px">Message privé : il arrive directement dans ma boîte mail, personne d&#x27;autre ne le voit. Tu peux aussi passer par <a href="https://github.com/titou06fr" rel="noopener">mon profil GitHub</a>.</p>
     </section>
   </main>
 </div>
@@ -432,6 +443,27 @@
       grid.querySelectorAll(".tile").forEach(t => { t.hidden = btn.dataset.f !== "all" && t.dataset.status !== btn.dataset.f; });
     };
   });
+
+  // Formulaire de contact : envoi privé via Formspree (l'identifiant du formulaire n'est pas un secret).
+  const FORM_ENDPOINT = "https://formspree.io/f/mdezwzdq";
+  (function () {
+    const f = document.getElementById("cform"), st = document.getElementById("cstatus");
+    if (!f) return;
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      if (d._gotcha) return;
+      const nom = (d.nom || "").trim(), email = (d.email || "").trim(), message = (d.message || "").trim();
+      if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5) { st.textContent = "Remplis les trois champs avec une adresse e-mail valide."; return; }
+      f.querySelector("button").disabled = true; st.textContent = "Envoi…";
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ nom, email, message }) });
+        if (!r.ok) throw new Error();
+        f.reset(); st.textContent = "Merci, c'est bien parti !";
+      } catch { st.textContent = "Oups, l'envoi a échoué. Réessaie, ou écris-moi via GitHub."; }
+      f.querySelector("button").disabled = false;
+    });
+  })();
 </script>
 </body>
 </html>
