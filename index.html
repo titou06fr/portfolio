@@ -87,6 +87,9 @@
   .cform input:focus, .cform textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .cform button { justify-self: start; font: 700 1rem var(--sans); color: #fff; background: var(--ink); border: 0; border-radius: 999px; padding: 10px 26px; cursor: pointer; }
   .cform button:disabled { opacity: .5; cursor: wait; }
+  .etat { margin: 4px 0 12px; font-size: .9rem; color: var(--dim); }
+  .rates h3 { margin: 22px 0 4px; }
+  .rates p { margin: 0; max-width: 42em; }
   #cstatus { margin: 0; min-height: 1.4em; font-size: .95rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 12px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; background: #f3f4f6; border-radius: 8px; padding: 6px 14px; font: 1.05rem var(--serif); text-decoration: none; color: var(--ink); }
@@ -253,52 +256,66 @@
         <button type="button" data-f="fini" aria-pressed="false">terminés</button>
       </div>
       <div class="grid" id="grid">
-      <button type="button" class="tile wide" data-status="cours" data-d="d0" aria-label="Case Départ : Échecs, dames et go en famille">
+      <button type="button" class="tile wide" data-status="cours" data-d="d0" aria-label="Case Départ : Échecs, dames et go en famille, en cours, 2026">
         <img class="bg" src="case-depart.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state cours">en cours</span>
         <span class="label"><strong>Case Départ</strong><span>Échecs, dames et go en famille</span></span>
       </button>
-      <button type="button" class="tile" data-status="fini" data-d="d1" aria-label="Widget Korben : Les derniers articles sur le bureau">
+      <button type="button" class="tile" data-status="fini" data-d="d1" aria-label="Widget Korben : Les derniers articles sur le bureau, terminé, 2026">
         <img class="bg" src="vitrine.png" alt="" loading="lazy">
         <span class="year">2026</span><span class="state fini">terminé</span>
         <span class="label"><strong>Widget Korben</strong><span>Les derniers articles sur le bureau</span></span>
       </button>
-      <button type="button" class="tile" data-status="cours" data-d="d2" aria-label="Solaire : Mes panneaux solaires, en direct">
+      <button type="button" class="tile" data-status="cours" data-d="d2" aria-label="Solaire : Mes panneaux solaires, en direct, en cours, 2026">
         <img class="bg" src="solaire.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state cours">en cours</span>
         <span class="label"><strong>Solaire</strong><span>Mes panneaux solaires, en direct</span></span>
       </button>
-      <button type="button" class="tile wide" data-status="fini" data-d="d3" aria-label="La Lune Pleine : Site d&#x27;un domaine de vin nature">
+      <button type="button" class="tile wide" data-status="fini" data-d="d3" aria-label="La Lune Pleine : Site d&#x27;un domaine de vin nature, terminé, 2026">
         <img class="bg" src="lune-pleine.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state fini">terminé</span>
         <span class="label"><strong>La Lune Pleine</strong><span>Site d&#x27;un domaine de vin nature</span></span>
       </button>
-      <button type="button" class="tile wide" data-status="cours" data-d="d4" aria-label="Mission Terre : Trente ans après, en jeu">
+      <button type="button" class="tile wide" data-status="cours" data-d="d4" aria-label="Mission Terre : Trente ans après, en jeu, en cours, 2026">
         <img class="bg" src="mission-terre.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state cours">en cours</span>
         <span class="label"><strong>Mission Terre</strong><span>Trente ans après, en jeu</span></span>
       </button>
-      <button type="button" class="tile" data-status="cours" data-d="d5" aria-label="Lilly Highway : Course 3D dans le navigateur">
+      <button type="button" class="tile" data-status="cours" data-d="d5" aria-label="Lilly Highway : Course 3D dans le navigateur, en cours, 2026">
         <img class="bg" src="lilly-highway.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state cours">en cours</span>
         <span class="label"><strong>Lilly Highway</strong><span>Course 3D dans le navigateur</span></span>
       </button>
-      <button type="button" class="tile" data-status="fini" data-d="d6" aria-label="MiniMoniteur : RAM et disque dans la barre des menus">
+      <button type="button" class="tile" data-status="fini" data-d="d6" aria-label="MiniMoniteur : RAM et disque dans la barre des menus, terminé, 2026">
         <img class="bg" src="minimoniteur.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state fini">terminé</span>
         <span class="label"><strong>MiniMoniteur</strong><span>RAM et disque dans la barre des menus</span></span>
       </button>
-      <button type="button" class="tile wide" data-status="fini" data-d="d7" aria-label="Télécommande TV : Une télécommande web pour la télé">
+      <button type="button" class="tile wide" data-status="fini" data-d="d7" aria-label="Télécommande TV : Une télécommande web pour la télé, terminé, 2026">
         <img class="bg" src="telecommande.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state fini">terminé</span>
         <span class="label"><strong>Télécommande TV</strong><span>Une télécommande web pour la télé</span></span>
       </button>
       </div>
     </section>
+    <section class="sheet rates" id="rates">
+      <h1>Ratés, bugs &amp; impasses</h1>
+      <p class="lead">Parce que tout ne marche pas du premier coup. Loin de là.</p>
+      <h3>Le texte qui jouait à cache-cache</h3>
+      <p>Ma photo était très contente de sa place, juste au-dessus de mon texte d&#x27;intro. J&#x27;ai dû apprendre aux paragraphes à la contourner.</p>
+      <h3>La page qui glissait toute seule</h3>
+      <p>Sur téléphone, le texte qui tourne autour de la photo poussait la page de quelques pixels sur le côté. La faute au carré invisible qui pivotait avec lui. Maintenant, seules les lettres tournent.</p>
+      <h3>L&#x27;arrondi invisible</h3>
+      <p>Une jolie transition arrondie entre deux blocs, soigneusement dessinée… et tellement discrète que je ne la voyais pas. On a grossi les coins.</p>
+      <!-- Modèle pour un nouveau raté (à copier hors du commentaire) :
+      <h3>Titre</h3>
+      <p>Ce que j'ai tenté, pourquoi ça a coincé, ce que j'ai appris.</p>
+      -->
+    </section>
     <section class="sheet" id="contact">
       <h1>Contact</h1>
       <p class="lead">Une question, une idée, ou juste envie de dire bonjour ? Écris-moi, ça arrive directement dans ma boîte mail.</p>
-      <form id="cform" class="cform" novalidate>
+      <form id="cform" class="cform" action="https://formspree.io/f/mdezwzdq" method="post">
         <label>Ton nom<input name="nom" required maxlength="80" autocomplete="name"></label>
         <label>Ton e-mail (pour que je puisse te répondre)<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
         <label>Ton message<textarea name="message" required minlength="5" maxlength="2000" rows="5"></textarea></label>
@@ -306,7 +323,7 @@
         <button type="submit">Envoyer</button>
         <p id="cstatus" role="status" aria-live="polite"></p>
       </form>
-      <p class="note" style="font-size:.9rem;color:var(--dim);margin-top:14px">Message privé : il arrive directement dans ma boîte mail, personne d&#x27;autre ne le voit. Tu peux aussi passer par <a href="https://github.com/titou06fr" rel="noopener">mon profil GitHub</a>.</p>
+      <p class="note" style="font-size:.9rem;color:var(--dim);margin-top:14px">Ton message passe par <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, un service tiers, qui le conserve et me le transmet par e-mail. Si l&#x27;envoi coince, tu peux <a href="https://github.com/titou06fr/portfolio/issues/new" rel="noopener">ouvrir un ticket GitHub</a> (public, visible par tout le monde).</p>
     </section>
   </main>
 </div>
@@ -322,6 +339,7 @@
     <div id="d0" hidden>
       <div class="meta">2026 · en cours</div>
       <h2>Case Départ</h2>
+      <p class="etat"><b>État :</b> Utilisé à la maison.</p>
       <p class="txt">Au départ, une question simple : comment faire jouer toute la famille aux échecs sans créer dix comptes sur dix sites ? Réponse : un petit serveur à la maison, un navigateur, et zéro Internet. Résultat : un salon de jeux de société en français, avec une mascotte qui a un avis sur chacun de tes coups (et elle ne se gêne pas).</p>
       <div class="story">
         <div class="row"><figure><img src="cd-echecs.jpg" alt="Les échecs, évidemment" loading="lazy"></figure><div class="say"><h3>Les échecs, évidemment</h3><p>C&#x27;est le plat principal. L&#x27;ordinateur joue avec Stockfish, un des meilleurs moteurs au monde, donc inutile de lui demander de te laisser gagner. Tu peux aussi défier quelqu&#x27;un de la maison. Ici, l&#x27;ouverture anglaise vient de tomber, et le programme la reconnaît et la nomme.</p></div></div>
@@ -336,6 +354,7 @@
     <div id="d1" hidden>
       <div class="meta">2026 · terminé</div>
       <h2>Widget Korben</h2>
+      <p class="etat"><b>État :</b> Utilisé sur mon Mac.</p>
       <p class="txt">J&#x27;aime lire korben.info, mais ouvrir un navigateur à chaque fois, c&#x27;est trop d&#x27;efforts pour un geek paresseux. J&#x27;ai donc fabriqué un widget Mac natif qui affiche les derniers articles directement sur le bureau. Projet personnel et non officiel, publié en open source, avec des tests et une politique de sécurité (oui, pour un widget, mais on ne rigole pas avec ça).</p>
       <div class="story">
         <div class="row"><figure><img src="vitrine.png" alt="Quatre tailles pour quatre humeurs" loading="lazy"></figure><div class="say"><h3>Quatre tailles pour quatre humeurs</h3><p>Du petit carré qui fait défiler un article à la grande bande avec dix titres d&#x27;un coup. À toi de choisir selon que tu veux un coup d&#x27;œil ou une revue de presse. L&#x27;orange et le bleu nuit viennent directement du site.</p></div></div>
@@ -349,6 +368,7 @@
     <div id="d2" hidden>
       <div class="meta">2026 · en cours</div>
       <h2>Solaire</h2>
+      <p class="etat"><b>État :</b> Utilisé à la maison. Les chiffres des captures sont fictifs.</p>
       <p class="txt">Quand on a des panneaux solaires, on finit forcément par regarder la production toutes les cinq minutes en se disant « tiens, un nuage ». Alors autant se faire un vrai tableau de bord. Solaire suit les deux lots de panneaux de la maison (6 à l&#x27;ouest, 24 à l&#x27;est), et il montre tout ça sur une maquette 3D de la maison. Plutôt que d&#x27;acheter un Mac mini pour la collecte, j&#x27;ai ressuscité un vieux PC portable Toshiba que j&#x27;avais retrouvé : sous Debian, sans écran ni bureau, il collecte les données jour et nuit pour une poignée de watts. Je l&#x27;ai installé et configuré avec Claude Code, et je le pilote à distance en SSH.</p>
       <p class="note">Petite précision : les captures de l&#x27;appli montrent des chiffres inventés pour une belle journée d&#x27;été, pas les vraies données de la maison. Les vues 3D, elles, sont celles de la vraie maquette.</p>
       <div class="story">
@@ -359,12 +379,13 @@
         <div class="row"><figure><img src="sol-origine.jpg" alt="Retour dans le passé" loading="lazy"></figure><div class="say"><h3>Retour dans le passé</h3><p>La même maquette, mais avec le plan d&#x27;origine de la maison, sans les panneaux. Un bouton suffit pour passer de l&#x27;un à l&#x27;autre. C&#x27;est de l&#x27;architecture, version voyage dans le temps.</p></div></div>
         <div class="row"><figure><img src="sol-ciel.jpg" alt="Vue du ciel, 10 h" loading="lazy"></figure><div class="say"><h3>Vue du ciel, 10 h</h3><p>Vue d&#x27;en haut, on voit quel pan de toit est à l&#x27;ombre de quel arbre, et deviner pourquoi un panneau travaille moins bien que les autres. Pratique pour savoir qui accuser.</p></div></div>
       </div>
-      <p class="txt2"><b>Sous le capot.</b> Le vieux Toshiba, sous Debian et Node.js, interroge les passerelles Enphase, enregistre les mesures dans une base et les sert à l&#x27;interface web, affichée dans une fenêtre Mac. Je m&#x27;y connecte en SSH, avec une clé uniquement (pas de mot de passe), et sa batterie sert d&#x27;onduleur de secours en cas de coupure. Les prévisions viennent d&#x27;Open-Meteo, recalibrées avec la production réelle.</p>
+      <p class="txt2"><b>Sous le capot.</b> Le vieux Toshiba, sous Debian et Node.js, interroge les passerelles Enphase, enregistre les mesures dans une base et les sert à l&#x27;interface web, affichée dans une fenêtre Mac. Je m&#x27;y connecte en SSH par clé, et sa batterie sert d&#x27;onduleur de secours en cas de coupure. Les prévisions viennent d&#x27;Open-Meteo, recalibrées avec la production réelle.</p>
       <div class="tags"><span>macOS</span><span>JavaScript</span><span>Open-Meteo</span><span>3D</span></div>
     </div>
     <div id="d3" hidden>
       <div class="meta">2026 · terminé</div>
       <h2>La Lune Pleine</h2>
+      <p class="etat"><b>État :</b> En ligne.</p>
       <p class="txt">Un vigneron qui fait du vin nature dans la Drôme, un site à construire : ça sentait bon dès le départ. Le but : présenter le domaine, montrer les cuvées et donner envie de venir goûter, sans en faire des tonnes. L&#x27;ambiance est sobre et chaleureuse, avec des animations discrètes (comme le vin : on évite l&#x27;excès).</p>
       <div class="story">
         <div class="row"><figure><img src="lune-pleine.jpg" alt="L&#x27;entrée en matière" loading="lazy"></figure><div class="say"><h3>L&#x27;entrée en matière</h3><p>La page d&#x27;accueil pose le décor : le nom, l&#x27;esprit, et une invitation à entrer. Avant ça, un petit contrôle d&#x27;âge, parce qu&#x27;on parle de vin et que la loi n&#x27;est pas du genre à plaisanter.</p></div></div>
@@ -378,6 +399,7 @@
     <div id="d4" hidden>
       <div class="meta">2026 · en cours</div>
       <h2>Mission Terre</h2>
+      <p class="etat"><b>État :</b> Jouable, encore en chantier.</p>
       <p class="txt">Souviens-toi des livres dont vous êtes le héros : tu lisais un passage, tu choisissais une porte, et tu mourais quand même. Mission Terre, c&#x27;est ça, mais dans un navigateur, et en version « héroïne ». Tu es née sur la base lunaire Alpha, et la Terre ne répond plus depuis trente ans. Bon courage.</p>
       <div class="story">
         <div class="row"><figure><img src="mission-terre.jpg" alt="Bienvenue sur Alpha" loading="lazy"></figure><div class="say"><h3>Bienvenue sur Alpha</h3><p>Un ciel étoilé, la Terre au loin et un dôme sur la Lune : l&#x27;ambiance est posée. Ce décor est dessiné en SVG, donc il reste net sur n&#x27;importe quel écran. Les parties sont sauvegardées pour qu&#x27;une mauvaise décision ne t&#x27;oblige pas à tout recommencer.</p></div></div>
@@ -390,6 +412,7 @@
     <div id="d5" hidden>
       <div class="meta">2026 · en cours</div>
       <h2>Lilly Highway</h2>
+      <p class="etat"><b>État :</b> Jouable, encore en chantier.</p>
       <p class="txt">Un jeu de course sur autoroute, en 3D, dans le navigateur. Le principe est simple : aller le plus vite possible sans finir dans un camion. Chaque kilomètre rapporte 100 points, les pièces ramassées servent à t&#x27;acheter de plus belles voitures, et le mode turbo grimpe jusqu&#x27;à 600 km/h (à ne pas reproduire sur la vraie route).</p>
       <div class="story">
         <div class="row"><figure><img src="lilly-highway.jpg" alt="L&#x27;écran d&#x27;accueil" loading="lazy"></figure><div class="say"><h3>L&#x27;écran d&#x27;accueil</h3><p>Avant de partir, un coup d&#x27;œil au garage, au classement ou aux réglages. Le moment calme avant la tempête de camions.</p></div></div>
@@ -402,6 +425,7 @@
     <div id="d6" hidden>
       <div class="meta">2026 · terminé</div>
       <h2>MiniMoniteur</h2>
+      <p class="etat"><b>État :</b> Utilisé sur mon Mac. La capture montre des données fictives.</p>
       <p class="txt">Mon Mac a parfois l&#x27;air de tirer la langue, et je voulais savoir pourquoi sans ouvrir un moniteur d&#x27;activité gros comme un tableau de bord d&#x27;avion. MiniMoniteur vit dans la barre des menus : un clic et tout s&#x27;affiche. Rien d&#x27;autre à installer, rien qui tourne derrière sans raison.</p>
       <p class="note">Capture réalisée avec des données de démonstration.</p>
       <div class="story">
@@ -413,6 +437,7 @@
     <div id="d7" hidden>
       <div class="meta">2026 · terminé</div>
       <h2>Télécommande TV</h2>
+      <p class="etat"><b>État :</b> Utilisée à la maison.</p>
       <p class="txt">La télécommande de la télé a une capacité remarquable : elle disparaît dans le canapé. Alors j&#x27;en ai fait une web, qui marche depuis le Mac ou le téléphone. Elle affiche même l&#x27;écran de la télé en direct, et on peut cliquer dessus.</p>
       <div class="story">
         <div class="row"><figure><img src="telecommande.jpg" alt="Les boutons, et l&#x27;écran en plus" loading="lazy"></figure><div class="say"><h3>Les boutons, et l&#x27;écran en plus</h3><p>À droite, la télécommande classique : flèches, OK, retour, accueil, volume, lecture. À gauche, l&#x27;écran de la télé en direct (noir ici, car aucune télé n&#x27;était branchée pendant la capture). Les vidéos protégées comme Netflix restent noires, c&#x27;est la télé qui l&#x27;impose. On peut aussi piloter tout ça au clavier du Mac, ou depuis le téléphone en scannant un QR code.</p></div></div>
@@ -432,6 +457,7 @@
     if (!t) return;
     const src = document.getElementById(t.dataset.d);
     body.replaceChildren(...[...src.children].map(c => c.cloneNode(true)));
+    fiche.setAttribute("aria-label", body.querySelector("h2").textContent);
     fiche.showModal();
     fiche.scrollTop = 0;
   });
@@ -445,11 +471,12 @@
     };
   });
 
-  // Formulaire de contact : envoi privé via Formspree (l'identifiant du formulaire n'est pas un secret).
+  // Formulaire de contact : envoi via Formspree (l'identifiant du formulaire n'est pas un secret).
   const FORM_ENDPOINT = "https://formspree.io/f/mdezwzdq";
   (function () {
     const f = document.getElementById("cform"), st = document.getElementById("cstatus");
     if (!f) return;
+    f.noValidate = true;   // avec JS : messages maison ; sans JS : validation du navigateur
     f.addEventListener("submit", async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
@@ -461,7 +488,7 @@
         const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ nom, email, message }) });
         if (!r.ok) throw new Error();
         f.reset(); st.textContent = "Merci, c'est bien parti !";
-      } catch { st.textContent = "Oups, l'envoi a échoué. Réessaie, ou écris-moi via GitHub."; }
+      } catch { st.textContent = "Oups, l'envoi a échoué. Réessaie, ou ouvre un ticket GitHub (lien ci-dessous)."; }
       f.querySelector("button").disabled = false;
     });
   })();
