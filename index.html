@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-tøø – Projets</title>
-<meta name="description" content="Portfolio de Thierry (T-tøø) : applis Mac, jeux, sites web et bricolages.">
+<meta name="description" content="Portfolio de Thierry (T-tøø) : applis Mac et Windows, jeux, sites web et bricolages.">
 <style>
   :root {
     --cream: #faf9f6; --white: #fff; --ink: #111; --text: #1f2937; --dim: #6b7280;
@@ -102,6 +102,7 @@
   .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 28px; }
   .tile { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: block; height: 288px; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 15px rgba(0,0,0,.1); border: 1px solid rgba(0,0,0,.2); grid-column: span 2; color: #111; }
   .tile.wide { grid-column: span 3; }
+  .tile.full { grid-column: 1 / -1; }
   .tile[hidden] { display: none; }
   .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .tile .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s; }
@@ -160,7 +161,7 @@
     .curve.wedge { height: 48px; margin-top: -12px; }
     .page { margin-inline: 12px; }
     .grid { grid-template-columns: 1fr; }
-    .tile, .tile.wide { grid-column: auto; height: 220px; }
+    .tile, .tile.wide, .tile.full { grid-column: auto; height: 220px; }
     header.top .in { padding: 0 16px; }
     dialog .meta { padding: 28px 20px 0; }
     dialog h2 { padding: 4px 20px 0; font-size: 1.8rem; }
@@ -225,8 +226,8 @@
       <p class="intro">Moi, c'est <b>T-tøø</b>. Tout ce que tu vois ici, je l'ai construit en dialoguant avec <b>Claude Code</b>, l'assistant de programmation d'Anthropic. Je pose le besoin, l'IA propose du code, je le teste, je le critique, et on itère jusqu'à ce que ça tienne debout. Ce binôme m'a fait franchir un cap : des outils qui m'étaient hors de portée seul, comme un tableau de bord solaire en 3D ou un serveur de jeux, sont devenus réalisables. Avoir cette chance, à notre époque, c'est tout simplement extra.</p>
 
       <ul class="timeline">
-        <li class="now"><small>En ce moment</small><span>Case Départ · Solaire · Mission Terre · Lilly Highway</span></li>
-        <li><small>Déjà terminés</small><span>Widget Korben · La Lune Pleine · MiniMoniteur · Télécommande TV</span></li>
+        <li class="now"><small>En ce moment</small><span>Case Départ · Solaire · Mission Terre · Lilly Highway · AideTek</span></li>
+        <li><small>Déjà terminés</small><span>Widget Korben · La Lune Pleine · MiniMoniteur · Télécommande TV · Caviar · GlassDock</span></li>
       </ul>
 
       <p>Ce dont je suis le plus fier (en toute modestie) :</p>
@@ -247,7 +248,7 @@
 
     <section class="sheet" id="projets">
       <h1>Projets</h1>
-      <p class="lead">Une sélection de ce que je construis. Clique sur une carte : je te raconte les coulisses.</p>
+      <p class="lead">Une sélection de ce que je construis. Clique sur une carte : je te raconte les coulisses. Et cette fois, il y en a aussi pour <b>Windows</b> : AideTek, Caviar et GlassDock.</p>
       <div class="filters" role="group" aria-label="Filtrer par statut">
         <button type="button" data-f="all" aria-pressed="true">tous</button>
         <button type="button" data-f="cours" aria-pressed="false">en cours</button>
@@ -293,6 +294,21 @@
         <img class="bg" src="telecommande.jpg" alt="" loading="lazy">
         <span class="year">2026</span><span class="state fini">terminé</span>
         <span class="label"><strong>Télécommande TV</strong><span>Une télécommande web pour la télé</span></span>
+      </button>
+      <button type="button" class="tile wide" data-status="cours" data-d="d8" aria-label="AideTek : La boîte à outils du technicien, pour Windows, en cours, 2026">
+        <img class="bg" src="aidetek.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state cours">en cours</span>
+        <span class="label"><strong>AideTek</strong><span>La boîte à outils du technicien · Windows</span></span>
+      </button>
+      <button type="button" class="tile" data-status="fini" data-d="d9" aria-label="GlassDock : Le Dock du Mac, version Windows, terminé, 2026">
+        <img class="bg" src="glassdock.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>GlassDock</strong><span>Le Dock du Mac, version Windows</span></span>
+      </button>
+      <button type="button" class="tile full" data-status="fini" data-d="d10" aria-label="Caviar : Le marqueur noir des PDF, pour Windows, terminé, 2026">
+        <img class="bg" src="caviar.jpg" alt="" loading="lazy">
+        <span class="year">2026</span><span class="state fini">terminé</span>
+        <span class="label"><strong>Caviar</strong><span>Le marqueur noir des PDF · Windows</span></span>
       </button>
       </div>
     </section>
@@ -428,6 +444,58 @@
       </div>
       <p class="txt2"><b>Sous le capot.</b> Un script Python parle à la télé via ADB, récupère l&#x27;écran et envoie les touches. Il tourne en permanence sur le vieux PC Toshiba (le même serveur que Solaire et Case Départ), donc la télécommande est disponible à toute heure sans rien allumer d&#x27;autre. La page web n&#x27;est qu&#x27;une télécommande par-dessus.</p>
       <div class="tags"><span>Python</span><span>ADB</span><span>HTML</span><span>QR code</span></div>
+    </div>
+    <div id="d8" hidden>
+      <div class="meta">2026 · en cours · Windows</div>
+      <h2>AideTek</h2>
+      <p class="etat"><b>État :</b> Utilisé au travail. Les données des captures sont fictives.</p>
+      <p class="txt"><b>Cette fois, c&#x27;est pour Windows.</b> Je suis technicien : j&#x27;installe et je suis des appareils respiratoires chez les patients, notamment des PPC, ces machines qui soufflent de l&#x27;air la nuit contre l&#x27;apnée du sommeil. Entre deux visites, je jonglais avec une calculatrice, un tableau Excel de phrases toutes faites, un bloc-notes et ma mémoire (la moins fiable des quatre). J&#x27;ai donc tout réuni dans une seule appli Windows : six outils, une fenêtre, et rien qui part sur Internet.</p>
+      <p class="note">Petite précision : les patients, les documents, les phrases et les mots de passe visibles sur les captures sont inventés. L&#x27;appli, elle, est bien la vraie.</p>
+      <div class="story">
+        <div class="row"><figure><img src="aidetek-compteur.jpg" alt="Le calcul des heures d&#x27;utilisation par jour entre deux relevés" loading="lazy"></figure><div class="say"><h3>Le compteur : combien d&#x27;heures par nuit, vraiment ?</h3><p>Deux relevés de la machine, deux dates, et l&#x27;appli calcule l&#x27;utilisation réelle par jour. Elle sait même retirer les nuits passées à l&#x27;hôpital, parce que ce n&#x27;est pas la faute du patient s&#x27;il dormait ailleurs. Un bouton envoie ensuite le résultat directement dans le compte-rendu.</p></div></div>
+        <div class="row"><figure><img src="aidetek-phrases.jpg" alt="Un compte-rendu composé à partir de phrases cochées" loading="lazy"></figure><div class="say"><h3>Les phrases types : le compte-rendu en quelques clics</h3><p>Je coche les phrases utiles, je remplis les blancs (pression, taille du masque, date du prochain passage) et le commentaire s&#x27;écrit tout seul, dans le bon ordre, prêt à copier. La bibliothèque est enregistrée, mais jamais ce qui concerne un patient.</p></div></div>
+        <div class="row"><figure><img src="aidetek-notes.jpg" alt="Le bloc-notes à onglets, avec une faute soulignée" loading="lazy"></figure><div class="say"><h3>Les notes : un bloc-notes qui relit derrière moi</h3><p>Plusieurs notes en onglets, une recherche, une sauvegarde automatique, et un correcteur qui souligne les fautes sans avoir besoin d&#x27;Internet. Sur la capture, il a repéré « tablete ». Il est impitoyable.</p></div></div>
+        <div class="row"><figure><img src="aidetek-nomdocs.jpg" alt="Les noms de fichiers générés pour un patient fictif" loading="lazy"></figure><div class="say"><h3>Nom docs : fini les « scan_final_v2.pdf »</h3><p>Chaque document photographié doit porter un nom bien précis. Je tape le nom du patient une seule fois et l&#x27;appli prépare tous les noms de fichiers, date comprise. Il n&#x27;y a plus qu&#x27;à copier.</p></div></div>
+        <div class="row"><figure><img src="aidetek-coffre.jpg" alt="Le coffre-fort déverrouillé, avec deux entrées d&#x27;exemple" loading="lazy"></figure><div class="say"><h3>Le coffre-fort : pour ce qui ne se colle pas sur un post-it</h3><p>Codes et mots de passe sont chiffrés en AES-256 derrière un mot de passe maître. Le coffre se verrouille seul après cinq minutes sans activité. Et si on oublie le mot de passe maître ? C&#x27;est perdu, pour moi comme pour tout le monde. C&#x27;est le principe.</p></div></div>
+        <div class="row"><figure><img src="aidetek-menu.jpg" alt="Le bouton Notes en cours de déplacement dans le menu" loading="lazy"></figure><div class="say"><h3>Un menu qu&#x27;on range à sa façon</h3><p>On attrape un bouton, on le glisse où on veut, et les autres se poussent, comme les icônes d&#x27;un téléphone. L&#x27;appli s&#x27;ouvre ensuite sur le premier outil de la liste. Elle peut aussi se cacher contre le bord gauche de l&#x27;écran et réapparaître quand la souris s&#x27;en approche.</p></div></div>
+        <div class="row"><figure><img src="aidetek-imc.jpg" alt="Le calcul de l&#x27;IMC avec sa catégorie en couleur" loading="lazy"></figure><div class="say"><h3>L&#x27;IMC : le petit premier</h3><p>Poids, taille, résultat immédiat avec sa catégorie en couleur. C&#x27;est le plus simple des six outils.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> L&#x27;appli est écrite en Python avec PyQt6, et transformée en programme Windows avec PyInstaller : on dézippe, on lance, rien à installer. Tout reste sur l&#x27;ordinateur. Le coffre utilise AES-256-GCM, avec une clé dérivée du mot de passe par scrypt. 88 tests automatiques doivent passer avant chaque nouvelle version, sinon elle n&#x27;est pas fabriquée.</p>
+      <div class="tags"><span>Windows</span><span>Python</span><span>PyQt6</span><span>AES-256</span><span>Hors ligne</span></div>
+    </div>
+    <div id="d9" hidden>
+      <div class="meta">2026 · terminé · Windows</div>
+      <h2>GlassDock</h2>
+      <p class="etat"><b>État :</b> Utilisé sur mon PC. Le contenu du Dock sur les captures est un exemple.</p>
+      <p class="txt"><b>Cette fois, c&#x27;est pour Windows.</b> À la maison j&#x27;ai un Mac, au travail un PC Windows, et ma souris cherchait un Dock qui n&#x27;existait pas. J&#x27;en ai donc fabriqué un. GlassDock se cache en haut de l&#x27;écran : j&#x27;y amène la souris, la barre en verre descend, je clique, elle repart. Le programme pèse environ 230 Ko, moins que la plupart des photos de chat.</p>
+      <p class="note">Petite précision : les captures sont des mises en scène, avec les applis de Windows et un fond d&#x27;écran créé pour l&#x27;occasion.</p>
+      <div class="story">
+        <div class="row"><figure><img src="glassdock.jpg" alt="Le Dock en verre en haut d&#x27;un bureau, une icône agrandie" loading="lazy"></figure><div class="say"><h3>Une barre en verre, au bon moment</h3><p>Applis, dossiers, sites web, corbeille : tout ce que j&#x27;ouvre souvent est au même endroit. Le reste du temps, la barre disparaît, et elle sait rester discrète pendant un jeu ou une vidéo en plein écran.</p></div></div>
+        <div class="row"><figure><img src="glassdock-loupe.jpg" alt="Gros plan sur les icônes agrandies au survol" loading="lazy"></figure><div class="say"><h3>L&#x27;effet loupe : indispensable, donc inutile</h3><p>Les icônes grossissent au passage de la souris, comme sur Mac. Un petit point signale les applis ouvertes. On ajoute une icône en la glissant sur la barre, on la retire en la tirant dehors.</p></div></div>
+        <div class="row"><figure><img src="glassdock-couleurs.jpg" alt="Le Dock en quatre teintes différentes" loading="lazy"></figure><div class="say"><h3>Une teinte pour chaque humeur</h3><p>Sombre, bleu, violet ou orange : la couleur du verre et son opacité se règlent, et on peut choisir sa propre teinte.</p></div></div>
+        <div class="row"><figure><img src="glassdock-en-bas.jpg" alt="Le Dock placé en bas de l&#x27;écran" loading="lazy"></figure><div class="say"><h3>En haut ou en bas</h3><p>Le Dock se place aussi en bas de l&#x27;écran, pour les puristes.</p></div></div>
+        <div class="row"><figure><img src="glassdock-reglages.jpg" alt="Les réglages d&#x27;apparence de GlassDock" loading="lazy"></figure><div class="say"><h3>Des réglages qui s&#x27;appliquent en direct</h3><p>Taille des icônes, espacement, arrondi, reflets : on déplace un curseur et le Dock change aussitôt.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> L&#x27;appli est écrite en C# avec WPF et compilée avec l&#x27;outil déjà fourni par Windows : aucune installation à prévoir. L&#x27;effet de verre est fait maison : celui de Windows 11 ne respectait pas les coins arrondis, alors GlassDock floute lui-même ce qui se trouve derrière lui.</p>
+      <div class="tags"><span>Windows</span><span>C#</span><span>WPF</span></div>
+    </div>
+    <div id="d10" hidden>
+      <div class="meta">2026 · terminé · Windows</div>
+      <h2>Caviar</h2>
+      <p class="etat"><b>État :</b> Version 2.0. Les documents des captures sont fictifs.</p>
+      <p class="txt"><b>Cette fois, c&#x27;est pour Windows.</b> Un rapport médical en PDF, c&#x27;est utile à montrer, sauf qu&#x27;il y a le nom du patient en haut, en bas et souvent au milieu. Dessiner un rectangle noir par-dessus ne suffit pas : le texte reste dessous, et un simple copier-coller le fait ressortir. Caviar, lui, supprime vraiment les données. Il les repère, je vérifie, et il enregistre une copie propre. L&#x27;original n&#x27;est jamais modifié et rien ne quitte l&#x27;ordinateur.</p>
+      <p class="note">Petite précision : les patients, adresses et numéros visibles sur les captures sont inventés, y compris le numéro de sécu.</p>
+      <div class="story">
+        <div class="row"><figure><img src="caviar.jpg" alt="Un rapport fictif ouvert dans Caviar, avec les données détectées encadrées" loading="lazy"></figure><div class="say"><h3>La détection : il lit avant moi</h3><p>J&#x27;ouvre un PDF et l&#x27;appli propose ce qu&#x27;il faut masquer : noms, date de naissance, adresse, téléphone, e-mail, numéro de sécu. Un nom trouvé en haut de la page est ensuite cherché dans tout le document. Je garde le dernier mot, avec un interrupteur par élément.</p></div></div>
+        <div class="row"><figure><img src="caviar-avant-apres.jpg" alt="Le même document avant et après caviardage" loading="lazy"></figure><div class="say"><h3>Avant, après</h3><p>À gauche le document de départ, à droite le fichier produit par Caviar. Sous les bandes noires, il n&#x27;y a plus rien : le texte a été retiré, et l&#x27;appli contrôle le résultat après chaque enregistrement.</p></div></div>
+        <div class="row"><figure><img src="caviar-apercu.jpg" alt="L&#x27;aperçu du document avec les données masquées en noir" loading="lazy"></figure><div class="say"><h3>L&#x27;aperçu : voir le résultat avant d&#x27;enregistrer</h3><p>Un clic sur « Aperçu » montre la page telle qu&#x27;elle sera. On peut aussi dessiner ses propres zones à la souris, ou chercher un mot et le masquer partout.</p></div></div>
+        <div class="row"><figure><img src="caviar-etiquettes.jpg" alt="Les données remplacées par des étiquettes comme [NOM]" loading="lazy"></figure><div class="say"><h3>Les étiquettes : masquer sans rendre illisible</h3><p>Trop de noir, et on ne comprend plus rien. Avec les étiquettes, le nom devient « [NOM] » et la date de naissance devient l&#x27;âge. Le document reste lisible, la personne reste anonyme.</p></div></div>
+        <div class="row"><figure><img src="caviar-lot.jpg" alt="Trois documents traités à la suite" loading="lazy"></figure><div class="say"><h3>Le lot : toute une pile d&#x27;un coup</h3><p>On dépose un dossier entier et les documents s&#x27;enchaînent. On peut les revoir un par un ou laisser l&#x27;appli finir seule.</p></div></div>
+        <div class="row"><figure><img src="caviar-apprend.jpg" alt="Caviar demande s&#x27;il doit retenir un choix" loading="lazy"></figure><div class="say"><h3>Il retient mes choix</h3><p>Si je décoche un numéro de téléphone, Caviar demande quoi faire la prochaine fois. Il mémorise ce que j&#x27;ai choisi de ne pas masquer, jamais les données à cacher.</p></div></div>
+        <div class="row"><figure><img src="caviar-accueil.jpg" alt="L&#x27;écran d&#x27;accueil de Caviar" loading="lazy"></figure><div class="say"><h3>L&#x27;accueil : deux boutons, et c&#x27;est tout</h3><p>On ouvre un PDF, un dossier, ou on les fait glisser dans la fenêtre.</p></div></div>
+      </div>
+      <p class="txt2"><b>Sous le capot.</b> La partie PDF est en Python avec PyMuPDF, l&#x27;interface en HTML, CSS et JavaScript dans une fenêtre pywebview. La détection repose sur des règles écrites pour les documents médicaux français, sans intelligence artificielle en ligne : pour des données de santé, c&#x27;était non négociable. Une option « Sécurité max » transforme même chaque page en image.</p>
+      <div class="tags"><span>Windows</span><span>Python</span><span>PyMuPDF</span><span>JavaScript</span><span>Hors ligne</span></div>
     </div>
 </div>
 
